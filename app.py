@@ -582,13 +582,21 @@ catalog_size = len(movie_titles)
 # 5. API keys
 # ----------------------------------
 
+
+import tomllib
+from pathlib import Path
+
 secrets_path = Path(__file__).parent / ".streamlit" / "secrets.toml"
 
-with open(secrets_path, "rb") as file:
-    secrets_data = tomllib.load(file)
+if secrets_path.exists():
+    with open(secrets_path, "rb") as file:
+        secrets_data = tomllib.load(file)
+else:
+    secrets_data = dict(st.secrets)
 
 gemini_api_key = secrets_data.get("GEMINI_API_KEY")
 tmdb_api_key = secrets_data.get("TMDB_API_KEY")
+
 
 
 # ----------------------------------
